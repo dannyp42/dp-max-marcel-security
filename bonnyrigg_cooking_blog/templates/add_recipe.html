@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-card">
+    <h2>Add Recipe</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Recipe title" required>
+
+        <label for="ingredients">Ingredients</label>
+        <textarea id="ingredients" name="ingredients" placeholder="Enter ingredients" required></textarea>
+
+        <label for="instructions">Instructions</label>
+        <textarea id="instructions" name="instructions" placeholder="Enter cooking instructions" required></textarea>
+
+        <label for="cuisine">Cuisine</label>
+        <input type="text" id="cuisine" name="cuisine" placeholder="Cuisine type" required>
+
+        <label for="difficulty">Difficulty</label>
+        <input type="text" id="difficulty" name="difficulty" placeholder="Easy / Medium / Hard" required>
+
+        <label for="image">Recipe Image</label>
+        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.gif">
+
+        <button type="submit">Add Recipe</button>
+    </form>
+</div>
+
+{% endblock %}

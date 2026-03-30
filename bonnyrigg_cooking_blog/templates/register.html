@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-card small-card">
+    <h2>Create Account</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Choose a password" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account?</p>
+    <a href="{{ url_for('login') }}">Login here</a>
+</div>
+
+{% endblock %}

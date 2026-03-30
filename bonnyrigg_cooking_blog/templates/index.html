@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="hero">
+    <h2>Welcome to the Bonnyrigg Cooking Blog</h2>
+    <p>Discover tasty recipes, share cooking ideas, and explore food inspiration from the local community.</p>
+</section>
+
+<h2>Featured Recipes</h2>
+
+<div class="recipe-grid">
+    {% for recipe in recipes %}
+        <div class="recipe-card">
+            {% if recipe.image %}
+                <img src="{{ url_for('static', filename='uploads/' + recipe.image) }}" alt="{{ recipe.title }}">
+            {% endif %}
+
+            <h3><a href="{{ url_for('recipe', id=recipe.id) }}">{{ recipe.title }}</a></h3>
+
+            <div class="tag-row">
+                <span class="tag">{{ recipe.cuisine }}</span>
+                <span class="tag">{{ recipe.difficulty }}</span>
+            </div>
+
+            <p>Click to view the full recipe and join the discussion.</p>
+        </div>
+    {% else %}
+        <p>No recipes available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

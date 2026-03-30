@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-card small-card">
+    <h2>Admin Verification</h2>
+    <p class="muted">Enter the 6-digit code to continue.</p>
+
+    {% if error_message %}
+        <div class="demo-note">{{ error_message }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('verify') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label for="code">Verification Code</label>
+        <input type="text" id="code" name="code" placeholder="Enter 123456" required>
+
+        <button type="submit">Verify</button>
+    </form>
+
+    <p class="demo-note"><strong>Demo code:</strong> {{ demo_code }}</p>
+</div>
+
+{% endblock %}
